@@ -1,0 +1,21 @@
+<h1>Buscando: <small>{{ termino }}</small></h1>
+<hr>
+
+<!-- Mensaje cuando NO hay resultados -->
+<div class="row animate fadeIn fast"
+     *ngIf="productos && productos.length === 0">
+  <div class="col-md-12">
+    <div class="alert alert-info" role="alert">
+      No existen resultados con el término: <strong>{{ termino }}</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Lista de productos cuando SÍ hay resultados -->
+<div class="card-columns" *ngIf="productos && productos.length > 0">
+  <app-cardproducto-tarjeta 
+    [producto]="itemProducto"
+    [index]="itemProducto.idx" 
+    *ngFor="let itemProducto of productos">
+  </app-cardproducto-tarjeta>
+</div>
